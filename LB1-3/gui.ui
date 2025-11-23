@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1200</width><height>750</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Штатний розклад – PyQt5</string>
+  </property>
+
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
+    <item>
+     <widget class="QTabWidget" name="tabs">
+      <property name="currentIndex"><number>0</number></property>
+
+      <!-- TAB 1: Підрозділи -->
+      <widget class="QWidget" name="tab_subdivisions">
+       <attribute name="title"><string>Підрозділи</string></attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_sub">
+        <item>
+         <widget class="QTableWidget" name="table_sub">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch><verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Назва</string></property></column>
+          <column><property name="text"><string>Тип</string></property></column>
+          <column><property name="text"><string>Надбавка %</string></property></column>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QGroupBox" name="groupBoxSub">
+          <property name="title"><string>Редагування підрозділу</string></property>
+          <layout class="QVBoxLayout" name="verticalLayout_sub_form">
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_sub_id">
+             <item><widget class="QLabel" name="labelSubId"><property name="text"><string>ID:</string></property></widget></item>
+             <item><widget class="QLineEdit" name="sub_id_edit"><property name="readOnly"><bool>true</bool></property><property name="maximumWidth"><number>80</number></property></widget></item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_sub_name">
+             <item><widget class="QLabel" name="labelSubName"><property name="text"><string>Назва:</string></property></widget></item>
+             <item><widget class="QLineEdit" name="sub_name_edit"/></item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_sub_type">
+             <item><widget class="QLabel" name="labelSubType"><property name="text"><string>Тип:</string></property></widget></item>
+             <item>
+              <widget class="QComboBox" name="sub_type_combo">
+               <item><property name="text"><string/></property></item>
+               <item><property name="text"><string>цех</string></property></item>
+               <item><property name="text"><string>відділ</string></property></item>
+               <item><property name="text"><string>бригада</string></property></item>
+               <item><property name="text"><string>служба</string></property></item>
+               <item><property name="text"><string>інше</string></property></item>
+              </widget>
+             </item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_sub_bonus">
+             <item><widget class="QLabel" name="labelSubBonus"><property name="text"><string>Надбавка за шкідливість, %:</string></property></widget></item>
+             <item>
+              <widget class="QDoubleSpinBox" name="sub_bonus_spin">
+               <property name="minimum"><double>0.0</double></property>
+               <property name="maximum"><double>100.0</double></property>
+               <property name="decimals"><number>2</number></property>
+               <property name="singleStep"><double>1.0</double></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_sub_buttons">
+             <item><widget class="QPushButton" name="btn_sub_add"><property name="text"><string>Додати</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_sub_update"><property name="text"><string>Оновити</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_sub_delete"><property name="text"><string>Видалити</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_sub_clear"><property name="text"><string>Очистити</string></property></widget></item>
+            </layout>
+           </item>
+
+          </layout>
+         </widget>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- TAB 2: Посади -->
+      <widget class="QWidget" name="tab_staff">
+       <attribute name="title"><string>Посади</string></attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_staff">
+        <item>
+         <widget class="QTableWidget" name="table_staff">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch><verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Посада</string></property></column>
+          <column><property name="text"><string>Оклад</string></property></column>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QGroupBox" name="groupBoxStaff">
+          <property name="title"><string>Редагування посади</string></property>
+          <layout class="QVBoxLayout" name="verticalLayout_staff_form">
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_staff_id">
+             <item><widget class="QLabel" name="labelStaffId"><property name="text"><string>ID:</string></property></widget></item>
+             <item><widget class="QLineEdit" name="staff_id_edit"><property name="readOnly"><bool>true</bool></property><property name="maximumWidth"><number>80</number></property></widget></item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_staff_name">
+             <item><widget class="QLabel" name="labelStaffName"><property name="text"><string>Назва посади:</string></property></widget></item>
+             <item><widget class="QLineEdit" name="staff_name_edit"/></item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_staff_salary">
+             <item><widget class="QLabel" name="labelStaffSalary"><property name="text"><string>Оклад:</string></property></widget></item>
+             <item>
+              <widget class="QDoubleSpinBox" name="staff_salary_spin">
+               <property name="minimum"><double>0.0</double></property>
+               <property name="maximum"><double>1000000.0</double></property>
+               <property name="decimals"><number>2</number></property>
+               <property name="singleStep"><double>500.0</double></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_staff_buttons">
+             <item><widget class="QPushButton" name="btn_staff_add"><property name="text"><string>Додати</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_staff_update"><property name="text"><string>Оновити</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_staff_delete"><property name="text"><string>Видалити</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_staff_clear"><property name="text"><string>Очистити</string></property></widget></item>
+            </layout>
+           </item>
+
+          </layout>
+         </widget>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- TAB 3: Розподіл -->
+      <widget class="QWidget" name="tab_assignments">
+       <attribute name="title"><string>Розподіл</string></attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_ass">
+        <item>
+         <widget class="QTableWidget" name="table_ass">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch><verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Підрозділ</string></property></column>
+          <column><property name="text"><string>Посада</string></property></column>
+          <column><property name="text"><string>Надб2 %</string></property></column>
+          <column><property name="text"><string>Відпустка</string></property></column>
+          <column><property name="text"><string>К-сть</string></property></column>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QGroupBox" name="groupBoxAss">
+          <property name="title"><string>Редагування розподілу</string></property>
+          <layout class="QVBoxLayout" name="verticalLayout_ass_form">
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_ass_id">
+             <item><widget class="QLabel" name="labelAssId"><property name="text"><string>ID:</string></property></widget></item>
+             <item><widget class="QLineEdit" name="ass_id_edit"><property name="readOnly"><bool>true</bool></property><property name="maximumWidth"><number>80</number></property></widget></item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_ass_sub">
+             <item><widget class="QLabel" name="labelAssSub"><property name="text"><string>Підрозділ:</string></property></widget></item>
+             <item><widget class="QComboBox" name="ass_sub_combo"/></item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_ass_pos">
+             <item><widget class="QLabel" name="labelAssPos"><property name="text"><string>Посада:</string></property></widget></item>
+             <item><widget class="QComboBox" name="ass_pos_combo"/></item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_ass_bonus2">
+             <item><widget class="QLabel" name="labelAssBonus2"><property name="text"><string>Надбавка2, %:</string></property></widget></item>
+             <item>
+              <widget class="QDoubleSpinBox" name="ass_bonus2_spin">
+               <property name="minimum"><double>0.0</double></property>
+               <property name="maximum"><double>100.0</double></property>
+               <property name="decimals"><number>2</number></property>
+               <property name="singleStep"><double>1.0</double></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_ass_vac_qty">
+             <item><widget class="QLabel" name="labelAssVac"><property name="text"><string>Відпустка, днів:</string></property></widget></item>
+             <item>
+              <widget class="QSpinBox" name="ass_vac_spin">
+               <property name="minimum"><number>0</number></property>
+               <property name="maximum"><number>365</number></property>
+              </widget>
+             </item>
+             <item><widget class="QLabel" name="labelAssQty"><property name="text"><string>К-сть:</string></property></widget></item>
+             <item>
+              <widget class="QSpinBox" name="ass_qty_spin">
+               <property name="minimum"><number>1</number></property>
+               <property name="maximum"><number>1000</number></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layout_ass_buttons">
+             <item><widget class="QPushButton" name="btn_ass_add"><property name="text"><string>Додати</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_ass_update"><property name="text"><string>Оновити</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_ass_delete"><property name="text"><string>Видалити</string></property></widget></item>
+             <item><widget class="QPushButton" name="btn_ass_clear"><property name="text"><string>Очистити</string></property></widget></item>
+            </layout>
+           </item>
+
+          </layout>
+         </widget>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- TAB 4: Зарплатний звіт -->
+      <widget class="QWidget" name="tab_salary">
+       <attribute name="title"><string>Зарплатний звіт</string></attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_sal">
+        <item>
+         <widget class="QTableWidget" name="table_sal">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch><verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <column><property name="text"><string>Підрозділ</string></property></column>
+          <column><property name="text"><string>Посада</string></property></column>
+          <column><property name="text"><string>К-сть</string></property></column>
+          <column><property name="text"><string>Брутто 1</string></property></column>
+          <column><property name="text"><string>Податок 1</string></property></column>
+          <column><property name="text"><string>Нетто 1</string></property></column>
+          <column><property name="text"><string>Брутто всі</string></property></column>
+          <column><property name="text"><string>Податок всі</string></property></column>
+          <column><property name="text"><string>Нетто всі</string></property></column>
+         </widget>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout" name="layout_sal_bottom">
+          <item><widget class="QLabel" name="lbl_totals"><property name="text"><string>Разом: Брутто=0 | Податок=0 | Нетто=0</string></property></widget></item>
+          <item>
+           <spacer name="horizontalSpacer_sal">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item><widget class="QPushButton" name="btn_sal_refresh"><property name="text"><string>Оновити звіт</string></property></widget></item>
+         </layout>
+        </item>
+
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+   </layout>
+  </widget>
+
+  <!-- MENU BAR -->
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect><x>0</x><y>0</y><width>1200</width><height>22</height></rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title"><string>Файл</string></property>
+    <addaction name="actionExportWord"/>
+    <addaction name="actionExportExcel"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <addaction name="menuFile"/>
+  </widget>
+
+  <widget class="QStatusBar" name="statusbar"/>
+
+  <action name="actionExportWord"><property name="text"><string>Експорт у Word</string></property></action>
+  <action name="actionExportExcel"><property name="text"><string>Експорт у Excel</string></property></action>
+  <action name="actionExit"><property name="text"><string>Вихід</string></property></action>
+
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

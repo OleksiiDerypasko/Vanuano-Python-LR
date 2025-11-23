@@ -1,0 +1,6 @@
+pyspark
+matplotlib
+pandas
+seaborn
+pyqt5
+pyqt5-tools
