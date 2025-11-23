@@ -1,6 +1,8 @@
 pyspark
 matplotlib
 pandas
+python-docx
+openpyxl
 seaborn
 pyqt5
 pyqt5-tools
